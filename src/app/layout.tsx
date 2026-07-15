@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { Sarabun, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import { TooltipProvider } from "@/components/ui/tooltip";
+
+const sarabun = Sarabun({
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-sarabun",
+  subsets: ["thai", "latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "เครื่องคำนวณราคาขายสินค้าอิงราคาปก (LINE Shopping, Shopee, Lazada, TikTok Shop)",
+  description: "ระบบคำนวณราคาตั้งขายสินค้าบน LINE Shopping, Shopee, Lazada, TikTok Shop เพื่อให้ได้เงินสุทธิเข้ากระเป๋าเท่ากับราคาปกหนังสือหรือรายรับเป้าหมายที่ต้องการ",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="th"
+      className={`${sarabun.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className={`${sarabun.className} min-h-full flex flex-col bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50`}>
+        <TooltipProvider>{children}</TooltipProvider>
+      </body>
+    </html>
+  );
+}
